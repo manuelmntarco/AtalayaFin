@@ -1,5 +1,8 @@
 package com.datamarkets.app.ui.mercados;
 
+// Repositorio especifico de mercados. Pide a CoinGecko los 50 activos principales
+// ordenados por captializacion.
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 

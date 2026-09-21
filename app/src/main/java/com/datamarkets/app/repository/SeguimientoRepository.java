@@ -1,5 +1,8 @@
 package com.datamarkets.app.repository;
 
+// Pide, añade y elimina favoritos. Convierte el JSON del backend en objetos Activo y maneja
+// los errores especificos -409 si ya existe, 404 si no estaba-.
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
@@ -39,7 +42,7 @@ public class SeguimientoRepository {
         return "Bearer " + token;
     }
 
-    // ── Interfaz para devolver resultados al ViewModel ──────
+    // Interfaz para devolver resultados al ViewModel
     public interface OnFavoritosListener {
         void onExito(List<Activo> favoritos);
         void onError(String mensaje);
@@ -50,7 +53,7 @@ public class SeguimientoRepository {
         void onError(String mensaje);
     }
 
-    // ── Obtener favoritos del usuario ───────────────────────
+    // Obtener favoritos del usuario
     public void obtenerFavoritos(OnFavoritosListener listener) {
         api.obtenerFavoritos(getToken()).enqueue(new Callback<JsonObject>() {
             @Override
@@ -73,7 +76,7 @@ public class SeguimientoRepository {
         });
     }
 
-    // ── Añadir favorito ─────────────────────────────────────
+    // Añadir favorito
     public void anyadirFavorito(String idExterno,
                                 OnOperacionListener listener) {
         JsonObject body = new JsonObject();
@@ -100,7 +103,7 @@ public class SeguimientoRepository {
                 });
     }
 
-    // ── Eliminar favorito ───────────────────────────────────
+    // Eliminar favorito
     public void eliminarFavorito(String idExterno,
                                  OnOperacionListener listener) {
         api.eliminarFavorito(getToken(), idExterno).enqueue(
@@ -124,7 +127,7 @@ public class SeguimientoRepository {
                 });
     }
 
-    // ── Convierte el JSON del backend en lista de Activos ───
+    // Convierte el JSON del backend en lista de Activos
     private List<Activo> parsearFavoritos(JsonObject json) {
         List<Activo> lista = new ArrayList<>();
 

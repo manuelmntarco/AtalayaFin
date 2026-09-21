@@ -1,5 +1,8 @@
 <?php
 
+// Endpoint de favoritos. Get lista favoritos. Post añade uno. Delete elimina uno. La
+// funcion resolve_activo_id acepta tanto el id interno como el id_externo.
+
 declare(strict_types=1);
 
 /**

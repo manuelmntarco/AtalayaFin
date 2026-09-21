@@ -1,5 +1,7 @@
 package com.datamarkets.app.network;
 
+// Define la llamada al backend para obtener el catálogo de activos
+
 import com.google.gson.JsonObject;
 
 import retrofit2.Call;

@@ -1,5 +1,7 @@
 package com.datamarkets.app.repository;
 
+// Pide el catalogo de activo al backend y convierte el JSON en lista de objetos Activo.
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;

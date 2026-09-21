@@ -1,5 +1,7 @@
 package com.datamarkets.app.viewmodel;
 
+// Gestiona los favoritos. Pide la lista, añade y elimina, y tras cada operacion recarga la lista.
+
 import android.app.Application;
 
 import androidx.annotation.NonNull;

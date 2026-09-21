@@ -1,5 +1,7 @@
 <?php
 
+// Endpoint de preferencias, parece ser que no se usa en ninguna pantalla de la app
+
 declare(strict_types=1);
 
 /**

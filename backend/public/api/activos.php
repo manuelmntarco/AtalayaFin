@@ -1,5 +1,7 @@
 <?php
 
+// Devuelve la lista completa de los 11 activos disponibles. Lo usa añadir favorito.
+
 declare(strict_types=1);
 
 /**

@@ -1,5 +1,8 @@
 package com.datamarkets.app;
 
+// El contenedor principal. Aloja la barra de navegacion inferior y conecta las cuatro
+// pestañas con sus pantallas.
+
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;

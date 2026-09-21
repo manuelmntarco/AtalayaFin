@@ -1,5 +1,7 @@
 package com.datamarkets.app.network;
 
+// Define las llamadas al backend para login, registro y logout
+
 import com.datamarkets.app.model.Usuario;
 
 import java.util.Map;

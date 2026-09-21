@@ -1,5 +1,8 @@
 package com.datamarkets.app.ui.login;
 
+// Valida los campos del login, llama al repositorio y expone tres cosas que la pantalla observa: el
+// usuario logeado, lo errores y si esta cargando
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
