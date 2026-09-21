@@ -1,5 +1,9 @@
 package com.datamarkets.app.model;
 
+// Representa un activo financiero. Guarda simbolo, nombre, precio, variacion, max, ...
+// Las anotaciones @serializedName permiten que GSON convierta automáticamente el JSON
+// de CoinGecko en este objeto.
+
 import com.google.gson.annotations.SerializedName;
 
 public class Activo {

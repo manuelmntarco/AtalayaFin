@@ -1,5 +1,8 @@
 package com.datamarkets.app.repository;
 
+// Pide noticias a GNews. Hace 4 busquedas - bolsa, cripto, materias primas y economia-. de forma
+// encadenada con un segundo de espera entre cada una, y junta todos los resultados.
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 

@@ -1,5 +1,7 @@
 package com.datamarkets.app.model;
 
+// Representa el JSON crudo tal como lo devuelve la API de GNews. Es cada noticia individual
+
 import com.google.gson.annotations.SerializedName;
 
 public class GNewsItem {

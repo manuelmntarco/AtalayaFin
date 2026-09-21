@@ -1,5 +1,7 @@
 package com.datamarkets.app.network;
 
+// Define la llamada a CoinGecko para obtener precios de criptomonedas.
+
 import com.datamarkets.app.model.Activo;
 
 import java.util.List;

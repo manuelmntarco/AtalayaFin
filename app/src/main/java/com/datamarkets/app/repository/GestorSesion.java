@@ -1,5 +1,8 @@
 package com.datamarkets.app.repository;
 
+// Gestiona la sesion en el dispositivo. Guarda y lee el token, nombre y email en SharedPreferences
+// cerrarSesion borra los datos.
+
 import android.content.Context;
 import android.content.SharedPreferences;
 

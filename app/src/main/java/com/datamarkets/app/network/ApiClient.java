@@ -1,5 +1,8 @@
 package com.datamarkets.app.network;
 
+// Crea y reutiliza las conexiones Retrofit a CoinGecko y al backend propio. Tiene un cliente
+// HTTP compartido con logs para depuracion.
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;

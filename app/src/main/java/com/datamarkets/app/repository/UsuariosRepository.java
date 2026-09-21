@@ -1,5 +1,7 @@
 package com.datamarkets.app.repository;
 
+// Hace las llamadas de login y registro, y traduce los errores del servidor a mensajes legibles
+
 import com.datamarkets.app.model.Usuario;
 import com.datamarkets.app.network.ApiClient;
 import com.datamarkets.app.network.UsuariosApi;
@@ -18,13 +20,20 @@ public class UsuariosRepository {
     private final UsuariosApi api = ApiClient.getUsuariosApi();
 
     public void login(String email, String password, UsuarioCallback callback) {
-        Map<String, String> credenciales = new HashMap<>();
+        // Con UsuarioCallback, que es una interfaz de callback, se registra la respuesta cuando
+        // llegue y la aplicacion no se queda bloqueada esperando.
+
+
+        Map<String, String> credenciales = new HashMap<>(); // Mapa para guardar las credenciales
         credenciales.put("email", email);
         credenciales.put("password", password);
 
+
+        // LLama al endpoint de login de la API enviando los credenciales. enqueue() ejecuta
+        // la petición en segundo plano para que no bloquee la app mientras espera respuesta:
         api.login(credenciales).enqueue(new Callback<Usuario>() {
             @Override
-            public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+            public void onResponse(Call<Usuario> call, Response<Usuario> response) { // El servidor responde
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onExito(response.body());
                 } else {
@@ -33,7 +42,7 @@ public class UsuariosRepository {
             }
 
             @Override
-            public void onFailure(Call<Usuario> call, Throwable t) {
+            public void onFailure(Call<Usuario> call, Throwable t) { // No llega respuesta del servidor
                 callback.onError("Error de conexión: " + t.getMessage());
             }
         });

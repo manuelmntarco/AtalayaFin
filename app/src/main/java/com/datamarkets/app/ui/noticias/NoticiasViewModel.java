@@ -1,5 +1,7 @@
 package com.datamarkets.app.ui.noticias;
 
+// Hace de puente entre la pantalla de noticias y el repositorio.
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModel;
 import com.datamarkets.app.model.Noticia;

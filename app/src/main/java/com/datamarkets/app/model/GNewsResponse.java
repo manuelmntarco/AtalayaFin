@@ -1,5 +1,7 @@
 package com.datamarkets.app.model;
 
+// Representa el JSON crudo tal como lo devuelve la API de GNews. Es el envoltorio (contiene la lista)
+
 import com.google.gson.annotations.SerializedName;
 import java.util.List;
 

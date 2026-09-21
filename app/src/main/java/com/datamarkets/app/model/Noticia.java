@@ -1,5 +1,7 @@
 package com.datamarkets.app.model;
 
+// Representa una noticia ya limpia para mostrar en la app.
+
 public class Noticia {
 
     private String titulo;

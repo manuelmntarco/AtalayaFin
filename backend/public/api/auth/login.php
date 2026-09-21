@@ -1,5 +1,8 @@
 <?php
 
+// Endpoint de inicio de sesion. Recibe email y contraseña, verifica contra la BBDD con
+// password_verify, y devuelve los datos del usuario mas un token nuevo.
+
 declare(strict_types=1);
 
 /**

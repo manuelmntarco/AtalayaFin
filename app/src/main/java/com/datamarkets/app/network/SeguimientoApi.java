@@ -1,5 +1,7 @@
 package com.datamarkets.app.network;
 
+// Define las llamadas al backend para listar, añadir y eliminar favoritos.
+
 import com.google.gson.JsonObject;
 
 import retrofit2.Call;

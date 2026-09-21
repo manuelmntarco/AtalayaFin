@@ -1,5 +1,8 @@
 <?php
 
+// Endopoint de registro. Valida los datos, crea el usuario, le crea su configuracion por defecto y
+// le devuelve un token. Todo dentro de una transaccion.
+
 declare(strict_types=1);
 
 /**

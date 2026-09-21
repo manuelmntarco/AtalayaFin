@@ -1,5 +1,7 @@
 package com.datamarkets.app.network;
 
+// Otra centralita, como ApiClient. En este caso es solo para GNews. Podria estar en ApiClient.
+
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 

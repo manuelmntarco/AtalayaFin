@@ -1,5 +1,7 @@
 <?php
 
+// Endpoint de cierre de sesion. Recibel el token y lo borra de la bbdd para revocarlo.
+
 declare(strict_types=1);
 
 /**

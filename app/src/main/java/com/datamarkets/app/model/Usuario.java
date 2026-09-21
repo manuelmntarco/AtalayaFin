@@ -1,5 +1,7 @@
 package com.datamarkets.app.model;
 
+// Representa una cuenta: id, nombre, email y token.
+
 import com.google.gson.annotations.SerializedName;
 
 public class Usuario {
