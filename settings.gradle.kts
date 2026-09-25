@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DataMarkets"
+rootProject.name = "AtalayaFin"
 include(":app")
  

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">DataMarkets</string>
+    <string name="app_name">AtalayaFin</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
@@ -47,7 +47,7 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- Pantalla de login -->
-    <string name="login_titulo">DataMarkets</string>
+    <string name="login_titulo">AtalayaFin</string>
     <string name="login_subtitulo">Inicia sesión en tu cuenta</string>
     <string name="login_email_hint">Correo electrónico</string>
     <string name="login_password_hint">Contraseña</string>
@@ -56,7 +56,7 @@
 
     <!-- Pantalla de registro -->
     <string name="registro_titulo">Crear cuenta</string>
-    <string name="registro_subtitulo">Regístrate para acceder a DataMarkets</string>
+    <string name="registro_subtitulo">Regístrate para acceder a AtalayaFin</string>
     <string name="registro_nombre_hint">Nombre</string>
     <string name="registro_email_hint">Correo electrónico</string>
     <string name="registro_password_hint">Contraseña</string>
