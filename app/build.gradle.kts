@@ -3,12 +3,12 @@ plugins {
 }
 
 android {
-    namespace = "com.datamarkets.app"
+    namespace = "com.atalayafin.app"
 
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.datamarkets.app"
+        applicationId = "com.atalayafin.app"
         // Mantenemos 26 de GitHub para mayor compatibilidad de dispositivos
         minSdk = 26
         targetSdk = 34

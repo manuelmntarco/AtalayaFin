@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/mercadosFragment"
-        android:name="com.datamarkets.app.ui.mercados.MercadosFragment"
+        android:name="com.atalayafin.app.ui.mercados.MercadosFragment"
         android:label="Mercados">
 
         <action
@@ -18,12 +18,12 @@
 
     <fragment
         android:id="@+id/noticiasFragment"
-        android:name="com.datamarkets.app.ui.noticias.NoticiasFragment"
+        android:name="com.atalayafin.app.ui.noticias.NoticiasFragment"
         android:label="Noticias" />
 
     <fragment
         android:id="@+id/seguimientoFragment"
-        android:name="com.datamarkets.app.ui.seguimiento.SeguimientoFragment"
+        android:name="com.atalayafin.app.ui.seguimiento.SeguimientoFragment"
         android:label="Seguimiento">
 
         <action
@@ -34,7 +34,7 @@
 
     <fragment
         android:id="@+id/detalleActivoFragment"
-        android:name="com.datamarkets.app.ui.seguimiento.DetalleActivoFragment"
+        android:name="com.atalayafin.app.ui.seguimiento.DetalleActivoFragment"
         android:label="Detalle">
 
         <argument android:name="idExterno" app:argType="string" />
