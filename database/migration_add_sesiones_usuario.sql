@@ -1,5 +1,5 @@
--- Ejecutar en la base `datamarkets` si ya tenías el esquema v2 sin la tabla de sesiones API.
--- Si importas de cero `datamarkets_database_v2.sql` actualizado, no necesitas este fichero.
+-- Ejecutar en la base `atalayafin` si ya tenías el esquema v2 sin la tabla de sesiones API.
+-- Si importas de cero `atalayafin_database_v2.sql` actualizado, no necesitas este fichero.
 
 SET NAMES utf8mb4;
 
