@@ -1,0 +1,46 @@
+# Entorno local de AtalayaFin: API PHP + MySQL.
+# Arrancar: docker compose up -d   ·   Parar: docker compose down
+# Las credenciales se leen del fichero .env (ver .env.example).
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      # Datos persistentes: sobreviven a "docker compose down"
+      - db_data:/var/lib/mysql
+      # Esquema que MySQL importa solo en el primer arranque (volumen vacío)
+      - ./database/atalayafin_database_v2.sql:/docker-entrypoint-initdb.d/01-esquema.sql:ro
+    healthcheck:
+      # Por TCP: durante la inicialización MySQL no escucha en red, así que
+      # esto solo da OK cuando el esquema ya está importado
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: ./backend
+    environment:
+      # Credenciales para PHP, tomadas del mismo .env que usa MySQL
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASS: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      # Código montado en vivo: los cambios en los .php se ven sin reconstruir
+      - ./backend:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

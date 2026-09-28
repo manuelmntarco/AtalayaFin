@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /**
- * Prueba de conexión PDO a la base datamarkets.
- * Navegador: http://localhost/.../backend/public/test-connection.php
- * CLI: php test-connection.php (desde esta carpeta)
+ * Prueba de conexión PDO a la base atalayafin.
+ * Navegador: http://127.0.0.1:8080/test-connection.php
+ * CLI: docker compose exec web php public/test-connection.php
  */
 
 require_once dirname(__DIR__) . '/config/database.php';

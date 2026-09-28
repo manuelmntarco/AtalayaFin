@@ -9,14 +9,13 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ## Fase 1 — Backend en local con Docker
 
-- [ ] Crear `docker-compose.yml`: PHP + Apache, y MySQL en el puerto **3308**.
-- [ ] Renombrar la base de datos `datamarkets` → `atalayafin`.
-      Hay que cambiar **a la vez** los ficheros de `database/` y
-      `backend/config/database.php` (línea 16, `const DB_NAME`).
-      También aparece en el correo del usuario demo: `demo@datamarkets.app`.
-- [ ] Externalizar las credenciales a un `config.php` ignorado por Git,
-      con plantilla `config.example.php`.
-- [ ] Importar el esquema y verificar con `backend/public/test-connection.php`.
+- [x] Crear `docker-compose.yml`: PHP + Apache (8080), y MySQL en el puerto **3308**.
+- [x] Renombrar la base de datos `datamarkets` → `atalayafin` (también el
+      usuario demo, ahora `demo@atalayafin.app`).
+- [x] Externalizar las credenciales: viven solo en `.env` (plantilla `.env.example`);
+      Compose las pasa a PHP como variables de entorno. Se descartó `config.php`
+      para no duplicar la contraseña.
+- [x] Importar el esquema y verificar con `backend/public/test-connection.php`.
 
 ## Fase 2 — Sacar la URL del código
 
@@ -51,6 +50,8 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
       Un APK se descompila en minutos: las claves que viajan dentro quedan
       expuestas. Además permitiría cachear respuestas y no agotar los límites
       de los planes gratuitos.
+- [ ] Alargar `MYSQL_PASSWORD` (8 caracteres) antes de exponer nada en la Fase 4.
+      Requiere recrear el volumen de MySQL: `docker compose down -v`.
 
 ## Fase 6 — Documentación
 

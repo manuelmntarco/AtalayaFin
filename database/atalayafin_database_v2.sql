@@ -1,8 +1,8 @@
 -- =============================================================================
--- DataMarkets — Esquema MySQL v2
--- Base de datos: datamarkets (utf8mb4_unicode_ci)
--- Importar desde phpMyAdmin con la base "datamarkets" ya creada y seleccionada.
--- Usuario demo: demo@datamarkets.app / Test1234!
+-- AtalayaFin — Esquema MySQL v2
+-- Base de datos: atalayafin (utf8mb4_unicode_ci)
+-- Con Docker se importa solo en el primer arranque (ver docker-compose.yml).
+-- Usuario demo: demo@atalayafin.app / Test1234!
 -- =============================================================================
 
 SET NAMES utf8mb4;
@@ -39,7 +39,7 @@ CREATE TABLE usuarios (
 INSERT INTO usuarios (nombre, email, password_hash) VALUES
 (
     'Usuario demo',
-    'demo@datamarkets.app',
+    'demo@atalayafin.app',
     '$2b$10$pdXE5EYPE4LJQPWjKuJlDuEChaoEPaNmzKta2qqnM/el8cL8qE48i'
 );
 
@@ -157,7 +157,7 @@ INSERT INTO seguimiento (id_usuario, id_activo)
 SELECT u.id_usuario, a.id_activo
 FROM usuarios u
 CROSS JOIN activos a
-WHERE u.email = 'demo@datamarkets.app'
+WHERE u.email = 'demo@atalayafin.app'
   AND a.id_externo IN ('bitcoin', 'ethereum');
 
 -- -----------------------------------------------------------------------------
@@ -185,8 +185,8 @@ INSERT INTO noticias (id_activo, titulo, descripcion, fuente, fecha_publicacion,
 VALUES (
     (SELECT id_activo FROM activos WHERE id_externo = 'bitcoin' LIMIT 1),
     'Mercados observan movimientos en criptoactivos',
-    'Resumen orientativo para desarrollo de la app DataMarkets.',
-    'DataMarkets Demo',
+    'Resumen orientativo para desarrollo de la app AtalayaFin.',
+    'AtalayaFin Demo',
     UTC_TIMESTAMP(),
     'https://example.com/noticias/demo-bitcoin-1',
     NULL
@@ -208,7 +208,7 @@ CREATE TABLE configuracion_usuario (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO configuracion_usuario (id_usuario, moneda, tema, notificaciones, intervalo_refresco_seg)
-SELECT id_usuario, 'EUR', 'sistema', 1, 300 FROM usuarios WHERE email = 'demo@datamarkets.app';
+SELECT id_usuario, 'EUR', 'sistema', 1, 300 FROM usuarios WHERE email = 'demo@atalayafin.app';
 
 -- -----------------------------------------------------------------------------
 -- Vista: último precio por activo (útil para el backend)
