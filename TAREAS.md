@@ -45,10 +45,12 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ## Fase 5 — Seguridad
 
-- [ ] **URGENTE: regenerar la `GNEWS_KEY`.** Estuvo en el código hasta el commit
-      `400ec41` y sigue en el historial de Git.
-- [ ] Comprobar si el repositorio `AtalayaFin` es público o privado.
-- [ ] Mover las llamadas a GNews, Alpha Vantage y CoinGecko **al backend PHP**.
+- [x] Sustituir la `GNEWS_KEY` expuesta (commit `e582600`, en el historial de Git)
+      por una nueva de una cuenta propia.
+- [ ] Pedir al compañero dueño de la cuenta de GNews antigua que **anule
+      esa clave**: sigue siendo válida y solo él puede revocarla.
+- [x] Comprobar si el repositorio `AtalayaFin` es público o privado: **privado**.
+- [ ] Mover las llamadas a GNews y CoinGecko **al backend PHP**.
       Un APK se descompila en minutos: las claves que viajan dentro quedan
       expuestas. Además permitiría cachear respuestas y no agotar los límites
       de los planes gratuitos.
@@ -58,8 +60,15 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 ## Fase 6 — Documentación
 
 - [ ] `README.md`: nombre nuevo, cómo levantar el backend, cómo compilar.
+      El título ya está cambiado. Añadir capturas y el origen del proyecto
+      (proyecto de grupo de DAM, evolucionado después en solitario).
 - [ ] `backend/API.md`: quitar referencias a XAMPP y a `DataMarkets`,
       actualizar las rutas de ejemplo.
+- [ ] Publicar el repositorio como portfolio. Requisitos previos:
+      - Clave antigua de GNews anulada (es el único secreto del historial).
+      - Permiso de los demás autores del proyecto DAM.
+      - README completo y, a ser posible, la Fase 3 hecha.
+      Sin fichero `LICENSE`: una licencia abierta requeriría el acuerdo de todos.
 
 ---
 
