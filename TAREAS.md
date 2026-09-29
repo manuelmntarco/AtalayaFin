@@ -19,12 +19,14 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ## Fase 2 — Sacar la URL del código
 
-- [ ] Definir `BASE_URL` con `buildConfigField` en `app/build.gradle.kts`,
-      distinta para `debug` (emulador) y `release` (túnel/servidor).
-- [ ] Sustituir la constante de `ApiClient.java` (línea 17) por
-      `BuildConfig.BASE_URL`.
-- [ ] Revisar la configuración de seguridad de red: permitir HTTP en claro
-      solo en `debug`. Android bloquea el tráfico sin cifrar desde la API 28.
+- [x] Definir `BASE_URL` con `buildConfigField` en `app/build.gradle.kts`,
+      distinta para `debug` (`http://10.0.2.2:8080/`) y `release`. Ambas se
+      pueden fijar en `gradle.properties` (`BACKEND_URL_DEBUG` / `BACKEND_URL_RELEASE`).
+- [x] Sustituir la constante de `ApiClient.java` por `BuildConfig.BASE_URL`.
+- [x] Permitir HTTP en claro solo en `debug` (placeholder del manifest).
+- [x] Log de red completo (`BODY`) solo en `debug`: en `release` no se
+      registran contraseñas ni tokens.
+- [x] Completar `gradle.properties.example` (faltaban los ajustes de Android).
 
 ## Fase 3 — Verificar en el emulador
 
@@ -37,7 +39,7 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 - [ ] Instalar `cloudflared`.
 - [ ] Levantar un túnel rápido (TryCloudflare) apuntando al backend.
       No requiere dominio ni cuenta; da una URL con HTTPS.
-- [ ] Poner esa URL en la `BASE_URL` de `release`.
+- [ ] Poner esa URL en `BACKEND_URL_RELEASE` (`gradle.properties`).
 - [ ] Generar un APK firmado e instalarlo en el móvil.
 - [ ] Alternativa por USB sin exponer nada: `adb reverse tcp:PUERTO tcp:PUERTO`.
 

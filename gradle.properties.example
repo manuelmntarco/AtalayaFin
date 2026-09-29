@@ -1,3 +1,17 @@
 # Copia este archivo como gradle.properties y rellena los valores.
 # gradle.properties está en .gitignore para no subir claves al repo.
+
+# Ajustes de Gradle y Android (necesarios para compilar)
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+android.useAndroidX=true
+android.nonTransitiveRClass=true
+
+# Clave de la API de GNews (https://gnews.io)
 GNEWS_KEY=
+
+# URL del backend (con / final). Opcionales en debug; obligatoria para release.
+# Debug por defecto: http://10.0.2.2:8080/ (emulador). Móvil por USB con
+# "adb reverse tcp:8080 tcp:8080": http://127.0.0.1:8080/
+#BACKEND_URL_DEBUG=http://127.0.0.1:8080/
+# Release: URL del túnel de Cloudflare o del servidor, siempre https
+BACKEND_URL_RELEASE=
