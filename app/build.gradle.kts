@@ -22,7 +22,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Emulador: 10.0.2.2 es el 127.0.0.1 del PC, donde escucha docker-compose (8080).
+            // Se puede cambiar en gradle.properties, p. ej. para un móvil por USB con adb reverse
+            val url = project.findProperty("BACKEND_URL_DEBUG")?.toString() ?: "http://10.0.2.2:8080/"
+            buildConfigField("String", "BASE_URL", "\"$url\"")
+            // HTTP sin cifrar permitido: el backend local no tiene HTTPS
+            manifestPlaceholders["usesCleartextTraffic"] = "true"
+        }
         release {
+            // Túnel o servidor con HTTPS. Va en gradle.properties porque la URL de un
+            // túnel rápido de Cloudflare cambia cada vez que se levanta
+            val url = project.findProperty("BACKEND_URL_RELEASE")?.toString() ?: ""
+            buildConfigField("String", "BASE_URL", "\"$url\"")
+            // Solo HTTPS: Android bloqueará cualquier petición http://
+            manifestPlaceholders["usesCleartextTraffic"] = "false"
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

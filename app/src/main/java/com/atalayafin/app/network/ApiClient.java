@@ -3,6 +3,8 @@ package com.atalayafin.app.network;
 // Crea y reutiliza las conexiones Retrofit a CoinGecko y al backend propio. Tiene un cliente
 // HTTP compartido con logs para depuracion.
 
+import com.atalayafin.app.BuildConfig;
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -12,9 +14,9 @@ public class ApiClient {
 
     private static final String BASE_URL_COINGECKO = "https://api.coingecko.com/api/v3/";
 
-    // Backend propio en XAMPP
-    // 10.0.2.2 es la IP que el emulador usa para llegar al localhost del PC
-    private static final String BASE_URL_BACKEND = "http://10.0.2.2/DataMarkets/backend/public/";
+    // Backend propio: la URL depende del tipo de build (debug/release) y se define
+    // en app/build.gradle.kts, que puede tomarla de gradle.properties
+    private static final String BASE_URL_BACKEND = BuildConfig.BASE_URL;
 
     // Instancias únicas (patrón Singleton)
     private static Retrofit retrofitCoinGecko = null;
@@ -23,7 +25,11 @@ public class ApiClient {
     // Cliente HTTP compartido con logs para depuración
     private static OkHttpClient getHttpClient() {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+        // BODY registra peticiones y respuestas completas (contraseñas y tokens incluidos):
+        // útil para depurar, pero en release no debe salir nada al log del móvil
+        logging.setLevel(BuildConfig.DEBUG
+                ? HttpLoggingInterceptor.Level.BODY
+                : HttpLoggingInterceptor.Level.NONE);
 
         return new OkHttpClient.Builder()
                 .addInterceptor(logging)
@@ -42,7 +48,7 @@ public class ApiClient {
         return retrofitCoinGecko;
     }
 
-    // Instancia de Retrofit para el backend propio en XAMPP
+    // Instancia de Retrofit para el backend propio
     private static Retrofit getClientBackend() {
         if (retrofitBackend == null) {
             retrofitBackend = new Retrofit.Builder()
