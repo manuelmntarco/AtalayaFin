@@ -41,12 +41,16 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ## Fase 4 — Cloudflare Tunnel y móvil real
 
-- [ ] Instalar `cloudflared`.
-- [ ] Levantar un túnel rápido (TryCloudflare) apuntando al backend.
-      No requiere dominio ni cuenta; da una URL con HTTPS.
-- [ ] Poner esa URL en `BACKEND_URL_RELEASE` (`gradle.properties`).
-- [ ] Generar un APK firmado e instalarlo en el móvil.
-- [ ] Alternativa por USB sin exponer nada: `adb reverse tcp:PUERTO tcp:PUERTO`.
+- [x] Instalar `cloudflared` (repositorio oficial de Cloudflare).
+- [x] Levantar un túnel rápido: `cloudflared tunnel --url http://127.0.0.1:8080`.
+      La URL cambia en cada arranque.
+- [x] Poner esa URL en `BACKEND_URL_RELEASE` (`gradle.properties`).
+- [x] Firmar el release: keystore fuera del repo, ruta en `RELEASE_STORE_FILE` y
+      contraseña solo en la variable de entorno `ATALAYAFIN_KEYSTORE_PASSWORD`.
+- [x] Instalar el APK firmado en un móvil real (OnePlus, Android 16) y probarlo
+      con datos móviles a través del túnel.
+- [x] Alternativa por USB: `adb reverse tcp:8080 tcp:8080` y compilar debug con
+      `-PBACKEND_URL_DEBUG=http://127.0.0.1:8080/`.
 
 ## Fase 5 — Seguridad
 
@@ -58,8 +62,9 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
       Un APK se descompila en minutos: las claves que viajan dentro quedan
       expuestas. Además permitiría cachear respuestas y no agotar los límites
       de los planes gratuitos.
-- [ ] Alargar `MYSQL_PASSWORD` (8 caracteres) antes de exponer nada en la Fase 4.
-      Requiere recrear el volumen de MySQL: `docker compose down -v`.
+- [x] Alargar `MYSQL_PASSWORD` a 48 caracteres (con `ALTER USER`, conservando datos).
+- [ ] Restringir `test-connection.php`: con el túnel abierto es público y revela
+      la versión de MySQL y el número de usuarios.
 
 ## Fase 6 — Documentación
 
