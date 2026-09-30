@@ -21,6 +21,22 @@ android {
         buildConfigField("String", "GNEWS_KEY", "\"$gnewsKey\"")
     }
 
+    // Firma de release: la ruta del keystore y el alias van en gradle.properties; la
+    // contraseña solo en la variable de entorno ATALAYAFIN_KEYSTORE_PASSWORD, para que
+    // nunca quede escrita en disco. Si falta alguna, el release se genera sin firmar
+    val keystoreFile = project.findProperty("RELEASE_STORE_FILE")?.toString()
+    val keystorePassword = System.getenv("ATALAYAFIN_KEYSTORE_PASSWORD")
+    signingConfigs {
+        if (keystoreFile != null && keystorePassword != null) {
+            create("release") {
+                storeFile = file(keystoreFile)
+                storePassword = keystorePassword
+                keyAlias = project.findProperty("RELEASE_KEY_ALIAS")?.toString() ?: "atalayafin"
+                keyPassword = keystorePassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Emulador: 10.0.2.2 es el 127.0.0.1 del PC, donde escucha docker-compose (8080).
@@ -37,6 +53,7 @@ android {
             buildConfigField("String", "BASE_URL", "\"$url\"")
             // Solo HTTPS: Android bloqueará cualquier petición http://
             manifestPlaceholders["usesCleartextTraffic"] = "false"
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
