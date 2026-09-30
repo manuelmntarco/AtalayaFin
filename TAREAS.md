@@ -30,9 +30,14 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ## Fase 3 — Verificar en el emulador
 
-- [ ] Crear un dispositivo virtual (no hay ninguno). Imagen **x86_64**,
-      sin Google Play salvo necesidad (~1,5 GB y 2-4 GB de RAM).
-- [ ] Probar el flujo completo: registro, login, mercados, noticias, seguimiento.
+- [x] Crear un dispositivo virtual: `Pixel_6_GPlay`, API 34, imagen
+      **Google APIs** x86_64, 2 GB de RAM.
+      La imagen básica (AOSP) no sirve: el emulador se cierra (segfault en
+      `RenderThread`) al abrir el navegador. Arrancarlo desde el Device Manager.
+- [x] Probar el flujo completo contra el backend de Docker: registro, login,
+      cierre de sesión, mercados, noticias y seguimiento (ver, añadir, quitar).
+- Observación: la app no tiene pantalla de configuración; el endpoint
+  `api/configuracion.php` existe en el backend pero no se usa.
 
 ## Fase 4 — Cloudflare Tunnel y móvil real
 
@@ -47,8 +52,7 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 - [x] Sustituir la `GNEWS_KEY` expuesta (commit `e582600`, en el historial de Git)
       por una nueva de una cuenta propia.
-- [ ] Pedir al compañero dueño de la cuenta de GNews antigua que **anule
-      esa clave**: sigue siendo válida y solo él puede revocarla.
+- [x] Pedir al compañero dueño de la cuenta de GNews antigua que anule esa clave.
 - [x] Comprobar si el repositorio `AtalayaFin` es público o privado: **privado**.
 - [ ] Mover las llamadas a GNews y CoinGecko **al backend PHP**.
       Un APK se descompila en minutos: las claves que viajan dentro quedan
@@ -65,9 +69,10 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 - [ ] `backend/API.md`: quitar referencias a XAMPP y a `DataMarkets`,
       actualizar las rutas de ejemplo.
 - [ ] Publicar el repositorio como portfolio. Requisitos previos:
-      - Clave antigua de GNews anulada (es el único secreto del historial).
-      - Permiso de los demás autores del proyecto DAM.
-      - README completo y, a ser posible, la Fase 3 hecha.
+      - [x] Clave antigua de GNews gestionada (era el único secreto del historial).
+      - [x] Permiso de los demás autores del proyecto DAM.
+      - [x] Fase 3 hecha.
+      - [ ] README completo.
       Sin fichero `LICENSE`: una licencia abierta requeriría el acuerdo de todos.
 
 ---
