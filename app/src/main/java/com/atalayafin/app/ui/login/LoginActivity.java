@@ -3,6 +3,7 @@ package com.atalayafin.app.ui.login;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
@@ -74,6 +75,16 @@ public class LoginActivity extends AppCompatActivity {
                     etEmail.getText().toString(),
                     etPassword.getText().toString()
             );
+        });
+
+        // La tecla ✓ del teclado en la contraseña equivale a pulsar "Entrar"
+        // (salvo si ya se está enviando, para no lanzar dos peticiones)
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE && btnEntrar.isEnabled()) {
+                btnEntrar.performClick();
+                return true;
+            }
+            return false;
         });
 
         tvIrRegistro.setOnClickListener(v -> {
