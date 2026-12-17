@@ -6,10 +6,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
@@ -18,6 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.atalayafin.app.R;
 import com.atalayafin.app.model.Activo;
+import com.atalayafin.app.ui.seguimiento.DetalleActivoFragment;
+import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -30,9 +30,8 @@ public class MercadosFragment extends Fragment {
     private MercadosAdapter adapter;
     private ProgressBar progressBar;
     private HorizontalScrollView scrollFiltros;
+    private ChipGroup grupoFiltros;
     private List<Activo> listaCompleta = new ArrayList<>();
-
-    private TextView btnTodas, btnGanadoras, btnPerdedoras, btnTopCap;
 
     public MercadosFragment() {}
 
@@ -44,10 +43,7 @@ public class MercadosFragment extends Fragment {
         progressBar = vista.findViewById(R.id.progressBar);
         scrollFiltros = vista.findViewById(R.id.scrollFiltros);
         RecyclerView recyclerView = vista.findViewById(R.id.recyclerActivos);
-        btnTodas = vista.findViewById(R.id.btnTodas);
-        btnGanadoras = vista.findViewById(R.id.btnGanadoras);
-        btnPerdedoras = vista.findViewById(R.id.btnPerdedoras);
-        btnTopCap = vista.findViewById(R.id.btnTopCap);
+        grupoFiltros = vista.findViewById(R.id.grupoFiltros);
 
         adapter = new MercadosAdapter();
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -59,50 +55,13 @@ public class MercadosFragment extends Fragment {
 
         cargarActivos();
 
-        btnTodas.setOnClickListener(v -> {
-            activarBoton(btnTodas);
-            adapter.setActivos(listaCompleta);
-        });
-
-        btnGanadoras.setOnClickListener(v -> {
-            activarBoton(btnGanadoras);
-            List<Activo> ganadoras = listaCompleta.stream()
-                    .filter(a -> a.getVariacion24h() > 0)
-                    .sorted(Comparator.comparingDouble(Activo::getVariacion24h).reversed())
-                    .collect(Collectors.toList());
-            adapter.setActivos(ganadoras);
-        });
-
-        btnPerdedoras.setOnClickListener(v -> {
-            activarBoton(btnPerdedoras);
-            List<Activo> perdedoras = listaCompleta.stream()
-                    .filter(a -> a.getVariacion24h() < 0)
-                    .sorted(Comparator.comparingDouble(Activo::getVariacion24h))
-                    .collect(Collectors.toList());
-            adapter.setActivos(perdedoras);
-        });
-
-        btnTopCap.setOnClickListener(v -> {
-            activarBoton(btnTopCap);
-            List<Activo> topCap = listaCompleta.stream()
-                    .sorted(Comparator.comparingLong(Activo::getCapitalizacion).reversed())
-                    .collect(Collectors.toList());
-            adapter.setActivos(topCap);
-        });
+        grupoFiltros.setOnCheckedStateChangeListener((grupo, marcados) -> aplicarFiltro());
 
         return vista;
     }
 
     private void abrirDetalle(Activo activo) {
-        Bundle args = new Bundle();
-        args.putString("idExterno",   activo.getId());
-        args.putString("simbolo",     activo.getSimbolo());
-        args.putString("nombre",      activo.getNombre());
-        args.putFloat("precioActual", (float) activo.getPrecioActual());
-        args.putFloat("variacion24h", (float) activo.getVariacion24h());
-        args.putFloat("cambio24h",    (float) activo.getCambio24h());
-        args.putFloat("maximo24h",    (float) activo.getMaximo24h());
-        args.putFloat("minimo24h",    (float) activo.getMinimo24h());
+        Bundle args = DetalleActivoFragment.crearArgumentos(activo);
 
         Navigation.findNavController(requireView())
                 .navigate(R.id.action_mercados_to_detalle, args);
@@ -116,8 +75,7 @@ public class MercadosFragment extends Fragment {
 
             if (activos != null) {
                 listaCompleta = activos;
-                adapter.setActivos(listaCompleta);
-                activarBoton(btnTodas);
+                aplicarFiltro();
             } else {
                 Toast.makeText(getContext(),
                         "Error al cargar los datos", Toast.LENGTH_SHORT).show();
@@ -125,27 +83,33 @@ public class MercadosFragment extends Fragment {
         });
     }
 
-    private void activarBoton(TextView botonActivo) {
-        List<TextView> botones = new ArrayList<>();
-        botones.add(btnTodas);
-        botones.add(btnGanadoras);
-        botones.add(btnPerdedoras);
-        botones.add(btnTopCap);
+    // Muestra la lista segun el chip marcado. El aspecto del chip lo gestiona el ChipGroup
+    private void aplicarFiltro() {
+        int marcado = grupoFiltros.getCheckedChipId();
+        List<Activo> filtrados = listaCompleta;
 
-        for (TextView boton : botones) {
-            if (boton == botonActivo) {
-                boton.setBackground(ContextCompat.getDrawable(
-                        requireContext(), R.drawable.fondo_boton_activo));
-                boton.setTextColor(ContextCompat.getColor(
-                        requireContext(), R.color.black));
-            } else {
-                boton.setBackground(ContextCompat.getDrawable(
-                        requireContext(), R.drawable.fondo_boton_inactivo));
-                boton.setTextColor(ContextCompat.getColor(
-                        requireContext(), R.color.black));
-            }
+        if (marcado == R.id.chipGanadoras) {
+            filtrados = listaCompleta.stream()
+                    .filter(a -> a.getVariacion24h() > 0)
+                    .sorted(Comparator.comparingDouble(Activo::getVariacion24h).reversed())
+                    .collect(Collectors.toList());
+        } else if (marcado == R.id.chipPerdedoras) {
+            filtrados = listaCompleta.stream()
+                    .filter(a -> a.getVariacion24h() < 0)
+                    .sorted(Comparator.comparingDouble(Activo::getVariacion24h))
+                    .collect(Collectors.toList());
+        } else if (marcado == R.id.chipTopCap) {
+            filtrados = listaCompleta.stream()
+                    .sorted(Comparator.comparingLong(Activo::getCapitalizacion).reversed())
+                    .collect(Collectors.toList());
         }
 
-        scrollFiltros.post(() -> scrollFiltros.smoothScrollTo(botonActivo.getLeft(), 0));
+        adapter.setActivos(filtrados);
+
+        // Deja el chip marcado a la vista
+        View chip = grupoFiltros.findViewById(marcado);
+        if (chip != null) {
+            scrollFiltros.post(() -> scrollFiltros.smoothScrollTo(chip.getLeft(), 0));
+        }
     }
 }

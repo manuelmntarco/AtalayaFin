@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
@@ -13,7 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,6 +20,7 @@ import com.atalayafin.app.network.ApiClient;
 import com.atalayafin.app.repository.GestorSesion;
 import com.atalayafin.app.ui.login.LoginActivity;
 import com.atalayafin.app.viewmodel.SeguimientoViewModel;
+import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.ArrayList;
 
@@ -33,8 +32,8 @@ public class SeguimientoFragment extends Fragment {
 
     private RecyclerView recyclerSeguimiento;
     private LinearLayout layoutVacio;
-    private ImageButton btnAnyadirFavorito;
-    private ImageButton btnCerrarSesion;
+    private View btnAnyadirFavorito;
+    private MaterialToolbar toolbar;
 
     private SeguimientoViewModel viewModel;
     private SeguimientoAdapter adapter;
@@ -58,7 +57,7 @@ public class SeguimientoFragment extends Fragment {
         recyclerSeguimiento = view.findViewById(R.id.recyclerSeguimiento);
         layoutVacio         = view.findViewById(R.id.layoutVacio);
         btnAnyadirFavorito  = view.findViewById(R.id.btnAnyadirFavorito);
-        btnCerrarSesion     = view.findViewById(R.id.btnCerrarSesion);
+        toolbar             = view.findViewById(R.id.toolbar);
 
         gestorSesion = new GestorSesion(requireContext());
 
@@ -106,8 +105,14 @@ public class SeguimientoFragment extends Fragment {
         // 8. Botón añadir favorito
         btnAnyadirFavorito.setOnClickListener(v -> abrirDialogoAnyadir());
 
-        // 9. Botón cerrar sesión
-        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
+        // 9. Botón cerrar sesión (única acción de la barra superior)
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.accionCerrarSesion) {
+                cerrarSesion();
+                return true;
+            }
+            return false;
+        });
     }
 
     private void configurarRecyclerView() {
@@ -121,23 +126,10 @@ public class SeguimientoFragment extends Fragment {
         recyclerSeguimiento.setAdapter(adapter);
         recyclerSeguimiento.setLayoutManager(
                 new LinearLayoutManager(getContext()));
-        recyclerSeguimiento.addItemDecoration(
-                new DividerItemDecoration(
-                        getContext(),
-                        DividerItemDecoration.VERTICAL));
     }
 
     private void abrirDetalle(com.atalayafin.app.model.Activo activo) {
-        // Empaquetar los datos del activo en un Bundle
-        Bundle args = new Bundle();
-        args.putString("idExterno",       activo.getId());
-        args.putString("simbolo",         activo.getSimbolo());
-        args.putString("nombre",          activo.getNombre());
-        args.putFloat("precioActual",     (float) activo.getPrecioActual());
-        args.putFloat("variacion24h",     (float) activo.getVariacion24h());
-        args.putFloat("cambio24h",        (float) activo.getCambio24h());
-        args.putFloat("maximo24h",        (float) activo.getMaximo24h());
-        args.putFloat("minimo24h",        (float) activo.getMinimo24h());
+        Bundle args = DetalleActivoFragment.crearArgumentos(activo);
 
         // Navegar a la pantalla de detalle pasando los argumentos
         androidx.navigation.Navigation

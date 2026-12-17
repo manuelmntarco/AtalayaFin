@@ -3,6 +3,7 @@ package com.atalayafin.app.ui.login;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
@@ -18,6 +19,9 @@ import com.atalayafin.app.repository.GestorSesion;
 import com.atalayafin.app.ui.registro.RegistroActivity;
 
 public class LoginActivity extends AppCompatActivity {
+
+    // La pone MainActivity cuando el backend rechaza la sesion
+    public static final String EXTRA_SESION_CADUCADA = "sesion_caducada";
 
     private EditText etEmail, etPassword;
     private Button btnEntrar;
@@ -40,6 +44,12 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
+
+        // savedInstanceState es null solo la primera vez: no repite el aviso al girar la pantalla
+        if (savedInstanceState == null
+                && getIntent().getBooleanExtra(EXTRA_SESION_CADUCADA, false)) {
+            Toast.makeText(this, R.string.login_sesion_caducada, Toast.LENGTH_LONG).show();
+        }
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
@@ -74,6 +84,16 @@ public class LoginActivity extends AppCompatActivity {
                     etEmail.getText().toString(),
                     etPassword.getText().toString()
             );
+        });
+
+        // La tecla ✓ del teclado en la contraseña equivale a pulsar "Entrar"
+        // (salvo si ya se está enviando, para no lanzar dos peticiones)
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE && btnEntrar.isEnabled()) {
+                btnEntrar.performClick();
+                return true;
+            }
+            return false;
         });
 
         tvIrRegistro.setOnClickListener(v -> {

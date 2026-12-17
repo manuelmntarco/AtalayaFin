@@ -10,7 +10,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.atalayafin.app.R;
@@ -36,7 +35,6 @@ public class NoticiasFragment extends Fragment {
         // RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerViewNoticias);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.addItemDecoration(new DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL));
 
         adapter = new NoticiaAdapter(new ArrayList<>());
         recyclerView.setAdapter(adapter);

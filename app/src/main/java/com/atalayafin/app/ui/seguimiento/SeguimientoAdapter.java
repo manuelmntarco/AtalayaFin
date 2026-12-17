@@ -3,7 +3,7 @@ package com.atalayafin.app.ui.seguimiento;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,8 +11,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.atalayafin.app.R;
 import com.atalayafin.app.model.Activo;
+import com.atalayafin.app.ui.Formato;
 
 import java.util.List;
+import java.util.Locale;
 
 public class SeguimientoAdapter extends
         RecyclerView.Adapter<SeguimientoAdapter.ActivoViewHolder> {
@@ -85,7 +87,7 @@ public class SeguimientoAdapter extends
         TextView tvNombre;
         TextView tvPrecio;
         TextView tvVariacion;
-        ImageButton btnEliminar;
+        Button btnEliminar;
 
         public ActivoViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -101,23 +103,17 @@ public class SeguimientoAdapter extends
                          OnEliminarClickListener eliminarListener,
                          OnItemClickListener itemClickListener) {
 
-            tvSimbolo.setText(activo.getSimbolo());
+            String simbolo = activo.getSimbolo().toUpperCase(Locale.ROOT);
+            tvSimbolo.setText(activo.isDeEjemplo()
+                    ? itemView.getContext().getString(R.string.seguimiento_ejemplo, simbolo)
+                    : simbolo);
             tvNombre.setText(activo.getNombre());
+            tvPrecio.setText(Formato.precio(activo.getPrecioActual(), activo.getMoneda()));
+            tvVariacion.setText(Formato.variacion(activo.getVariacion24h()));
+            Formato.colorearVariacion(tvVariacion, activo.getVariacion24h());
 
-            // Formatea el precio con 2 decimales y símbolo €
-            tvPrecio.setText(String.format("%.2f €", activo.getPrecioActual()));
-
-            // Formatea la variación con flecha y color según suba o baje
-            double variacion = activo.getVariacion24h();
-            if (variacion >= 0) {
-                tvVariacion.setText(String.format("▲ +%.2f%%", variacion));
-                tvVariacion.setTextColor(
-                        itemView.getContext().getColor(R.color.variacion_positiva));
-            } else {
-                tvVariacion.setText(String.format("▼ %.2f%%", variacion));
-                tvVariacion.setTextColor(
-                        itemView.getContext().getColor(R.color.variacion_negativa));
-            }
+            btnEliminar.setContentDescription(itemView.getContext().getString(
+                    R.string.seguimiento_eliminar, activo.getNombre()));
 
             // Clic en el botón eliminar
             btnEliminar.setOnClickListener(v ->

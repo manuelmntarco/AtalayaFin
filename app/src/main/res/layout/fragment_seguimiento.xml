@@ -2,97 +2,76 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/white">
+    android:orientation="vertical">
 
-    <!-- Barra superior con título y botones (estilo unificado con Mercados/Noticias) -->
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.AtalayaFin.Toolbar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:elevation="4dp"
-        android:background="@color/azul_primario">
+        android:layout_height="wrap_content"
+        app:menu="@menu/menu_seguimiento"
+        app:title="@string/seguimiento_titulo" />
 
-        <!-- Spacer izquierdo para equilibrar los dos botones de la derecha -->
-        <Space
-            android:layout_width="96dp"
-            android:layout_height="match_parent" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+        <!-- El margen inferior deja sitio al botón flotante bajo la última tarjeta -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerSeguimiento"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="4dp"
+            android:paddingBottom="88dp"
+            tools:listitem="@layout/item_activo_seguimiento" />
+
+        <!-- Mensaje cuando no hay favoritos: se oculta cuando hay datos -->
+        <LinearLayout
+            android:id="@+id/layoutVacio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:gravity="center"
-            android:text="Seguimiento"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF" />
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="gone">
 
-        <ImageButton
-            android:id="@+id/btnCerrarSesion"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@android:drawable/ic_lock_power_off"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="#FFFFFF"
-            android:contentDescription="Cerrar sesión" />
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_seguimiento"
+                app:tint="?attr/colorOutlineVariant" />
 
-        <ImageButton
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/seguimiento_vacio_titulo"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/seguimiento_vacio_ayuda"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/btnAnyadirFavorito"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@android:drawable/ic_input_add"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="#FFFFFF"
-            android:contentDescription="Añadir activo" />
-    </LinearLayout>
-
-    <!-- Lista de favoritos -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerSeguimiento"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp" />
-
-    <!-- Mensaje cuando no hay favoritos — se oculta cuando hay datos -->
-    <LinearLayout
-        android:id="@+id/layoutVacio"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:src="@drawable/ic_seguimiento"
-            android:alpha="0.3"
-            android:contentDescription="Sin favoritos" />
-
-        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Todavía no sigues ningún activo"
-            android:textSize="16sp"
-            android:textColor="#888780" />
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:contentDescription="@string/seguimiento_anyadir"
+            app:srcCompat="@drawable/ic_add" />
+    </FrameLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Pulsa + para añadir tu primer favorito"
-            android:textSize="13sp"
-            android:textColor="#B4B2A9" />
-    </LinearLayout>
 </LinearLayout>

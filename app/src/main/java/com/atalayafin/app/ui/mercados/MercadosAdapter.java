@@ -12,9 +12,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.atalayafin.app.R;
 import com.atalayafin.app.model.Activo;
+import com.atalayafin.app.ui.Formato;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class MercadosAdapter extends RecyclerView.Adapter<MercadosAdapter.ActivoViewHolder> {
 
@@ -43,18 +45,10 @@ public class MercadosAdapter extends RecyclerView.Adapter<MercadosAdapter.Activo
         Activo activo = listaActivos.get(position);
 
         holder.txtNombre.setText(activo.getNombre());
-        holder.txtSimbolo.setText(activo.getSimbolo());
-        holder.txtPrecio.setText(String.format("€%.2f", activo.getPrecioActual()));
-
-        double variacion = activo.getVariacion24h();
-        holder.txtVariacion.setText(String.format("%.2f%%", variacion));
-        if (variacion >= 0) {
-            holder.txtVariacion.setTextColor(
-                    holder.itemView.getContext().getColor(R.color.variacion_positiva));
-        } else {
-            holder.txtVariacion.setTextColor(
-                    holder.itemView.getContext().getColor(R.color.variacion_negativa));
-        }
+        holder.txtSimbolo.setText(activo.getSimbolo().toUpperCase(Locale.ROOT));
+        holder.txtPrecio.setText(Formato.precio(activo.getPrecioActual(), activo.getMoneda()));
+        holder.txtVariacion.setText(Formato.variacion(activo.getVariacion24h()));
+        Formato.colorearVariacion(holder.txtVariacion, activo.getVariacion24h());
 
         Glide.with(holder.itemView.getContext())
                 .load(activo.getImagenUrl())

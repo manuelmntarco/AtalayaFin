@@ -1,64 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Contenido del diálogo; el título y "Cancelar" los pone MaterialAlertDialogBuilder -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@color/white"
-    android:padding="16dp">
+    android:paddingTop="16dp">
 
-    <!-- Título -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Añadir favorito"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@color/azul_primario"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Campo de búsqueda -->
-    <EditText
-        android:id="@+id/etBuscar"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:hint="Buscar activo por nombre o símbolo"
-        android:inputType="text"
-        android:padding="8dp"
-        android:textSize="14sp"
-        android:background="@drawable/fondo_input"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Lista de activos disponibles -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerActivos"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:minHeight="300dp"
-        android:maxHeight="400dp" />
-
-    <!-- Mensaje cuando no hay resultados -->
-    <TextView
-        android:id="@+id/tvSinResultados"
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="No se encontraron activos"
-        android:textSize="14sp"
-        android:textColor="@color/gris_texto"
-        android:gravity="center"
-        android:padding="24dp"
-        android:visibility="gone" />
+        android:layout_marginHorizontal="24dp"
+        android:hint="@string/anyadir_buscar_hint"
+        app:endIconMode="clear_text"
+        app:startIconDrawable="@drawable/ic_search">
 
-    <!-- Botón Cancelar -->
-    <Button
-        android:id="@+id/btnCancelar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        android:layout_marginTop="8dp"
-        android:text="Cancelar"
-        android:textColor="@color/azul_primario"
-        android:background="@android:color/transparent" />
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etBuscar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
+            android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:layout_marginTop="8dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerActivos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_activo_disponible" />
+
+        <TextView
+            android:id="@+id/tvSinResultados"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/anyadir_sin_resultados"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+    </FrameLayout>
 
 </LinearLayout>

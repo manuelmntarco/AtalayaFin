@@ -3,6 +3,7 @@ package com.atalayafin.app.ui.registro;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
@@ -72,6 +73,16 @@ public class RegistroActivity extends AppCompatActivity {
                     etPassword.getText().toString(),
                     etPassword2.getText().toString()
             );
+        });
+
+        // La tecla ✓ del teclado en el último campo equivale a pulsar "Crear cuenta"
+        // (salvo si ya se está enviando, para no lanzar dos peticiones)
+        etPassword2.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE && btnCrearCuenta.isEnabled()) {
+                btnCrearCuenta.performClick();
+                return true;
+            }
+            return false;
         });
 
         tvIrLogin.setOnClickListener(v -> {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de noticias centrado y con margen, para las noticias sin imagen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="40dp"
+        android:height="40dp"
+        android:drawable="@drawable/ic_noticias"
+        android:gravity="center" />
+</layer-list>
