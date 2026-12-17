@@ -1,25 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="white">#FFFFFF</color>
-    <color name="black">#FF000000</color>
+    <!-- Colores propios de la app que no forman parte de la paleta de colors_tema.xml.
+         La versión para modo oscuro está en values-night/colors.xml -->
 
-    <!-- Colores de la app -->
-    <color name="azul_primario">#0C447C</color>
-    <color name="azul_oscuro">#082F56</color>
-    <color name="gris_borde">#CCCCCC</color>
-    <color name="gris_texto">#666666</color>
-
-    <!-- Colores de variación de cotizaciones -->
+    <!-- Variación de las cotizaciones -->
     <color name="variacion_positiva">#0F6E56</color>
-    <color name="variacion_negativa">#E24B4A</color>
-
-    <!-- Colores de la barra de navegación -->
-    <color name="bottomNavSelected">#0C447C</color>
-    <color name="bottomNavUnselected">#666666</color>
-
-    <color name="gris_fondo">#F5F5F5</color>
-    <color name="background">#F5F5F5</color>
-    <color name="gris_boton_activo">#D0D0D0</color>
+    <color name="variacion_negativa">#BA1A1A</color>
 
 </resources>

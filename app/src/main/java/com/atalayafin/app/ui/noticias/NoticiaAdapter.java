@@ -2,9 +2,6 @@ package com.atalayafin.app.ui.noticias;
 
 import android.content.Intent;
 import android.net.Uri;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.UnderlineSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -48,23 +45,21 @@ public class NoticiaAdapter extends RecyclerView.Adapter<NoticiaAdapter.NoticiaV
     public void onBindViewHolder(@NonNull NoticiaViewHolder holder, int position) {
         Noticia item = noticias.get(position);
 
-        // Título con subrayado
-        SpannableString spannableTitle = new SpannableString(item.getTitulo());
-        spannableTitle.setSpan(new UnderlineSpan(), 0, spannableTitle.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        holder.textTitulo.setText(spannableTitle);
+        // Título
+        holder.textTitulo.setText(item.getTitulo());
 
         // Descripción
         holder.textResumen.setText(item.getDescripcion());
 
         // Fuente + tiempo relativo
-        holder.textFuente.setText(item.getFuente() + " | " + getTiempoRelativo(item.getFechaPublicacion()));
+        holder.textFuente.setText(item.getFuente() + " · " + getTiempoRelativo(item.getFechaPublicacion()));
 
         // Imagen desde URL con Glide
         Glide.with(holder.imageIcon.getContext())
                 .load(item.getImagenUrl())
                 .transition(DrawableTransitionOptions.withCrossFade())
-                .placeholder(R.drawable.ic_mercados)
-                .error(R.drawable.ic_mercados)
+                .error(R.drawable.ic_noticia_sin_imagen)
+                .fallback(R.drawable.ic_noticia_sin_imagen)
                 .centerCrop()
                 .into(holder.imageIcon);
 

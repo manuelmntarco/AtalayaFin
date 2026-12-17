@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Variación de las cotizaciones: tonos claros, legibles sobre fondo oscuro -->
+    <color name="variacion_positiva">#6FDBB5</color>
+    <color name="variacion_negativa">#FFB4AB</color>
+
+</resources>

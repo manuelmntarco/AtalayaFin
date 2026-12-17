@@ -1,131 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:orientation="vertical"
     tools:context=".ui.mercados.MercadosFragment">
 
-    <!-- Header azul -->
-    <TextView
-        android:id="@+id/textHeader"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:background="@color/azul_primario"
-        android:gravity="center"
-        android:text="Mercados"
-        android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.AtalayaFin.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/mercados_titulo" />
 
-    <!-- Filtros -->
+    <!-- Filtros: el ChipGroup garantiza que siempre hay exactamente uno marcado -->
     <HorizontalScrollView
         android:id="@+id/scrollFiltros"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:scrollbars="none"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textHeader">
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:scrollbars="none">
 
-        <LinearLayout
-            android:id="@+id/contenedorFiltros"
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/grupoFiltros"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:gravity="center_vertical">
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
 
-            <TextView
-                android:id="@+id/btnTodas"
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTodas"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/fondo_boton_inactivo"
-                android:textColor="@color/black"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:text="Todas"
-                android:textSize="14sp"
-                android:gravity="center" />
+                android:text="@string/mercados_filtro_todas"
+                android:checked="true" />
 
-            <TextView
-                android:id="@+id/btnGanadoras"
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGanadoras"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/fondo_boton_inactivo"
-                android:textColor="@color/black"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:drawableStart="@drawable/ic_trending_up"
-                android:drawablePadding="4dp"
-                android:drawableTint="@color/azul_primario"
-                android:text="Ganadoras"
-                android:textSize="14sp"
-                android:gravity="center" />
+                android:text="@string/mercados_filtro_ganadoras" />
 
-            <TextView
-                android:id="@+id/btnPerdedoras"
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipPerdedoras"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/fondo_boton_inactivo"
-                android:textColor="@color/black"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:drawableStart="@drawable/ic_trending_down"
-                android:drawablePadding="4dp"
-                android:drawableTint="@color/azul_primario"
-                android:text="Perdedoras"
-                android:textSize="14sp"
-                android:gravity="center" />
+                android:text="@string/mercados_filtro_perdedoras" />
 
-            <TextView
-                android:id="@+id/btnTopCap"
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTopCap"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/fondo_boton_inactivo"
-                android:textColor="@color/black"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:drawableStart="@drawable/ic_star"
-                android:drawablePadding="4dp"
-                android:drawableTint="@color/azul_primario"
-                android:text="Top Cap"
-                android:textSize="14sp"
-                android:gravity="center" />
+                android:text="@string/mercados_filtro_top_cap" />
 
-        </LinearLayout>
+        </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- ProgressBar -->
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/scrollFiltros" />
-
-    <!-- Lista de activos -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerActivos"
-        android:layout_width="0dp"
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/scrollFiltros"
-        tools:listitem="@layout/item_activo" />
+        android:layout_weight="1">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerActivos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingVertical="4dp"
+            tools:listitem="@layout/item_activo" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="?attr/colorPrimary"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>

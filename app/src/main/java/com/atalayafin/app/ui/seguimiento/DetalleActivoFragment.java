@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
 import com.atalayafin.app.R;
+import com.atalayafin.app.ui.Formato;
 import com.github.mikephil.charting.charts.LineChart;
 import com.github.mikephil.charting.components.Description;
 import com.github.mikephil.charting.components.XAxis;
@@ -21,22 +21,24 @@ import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.formatter.ValueFormatter;
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 
 public class DetalleActivoFragment extends Fragment {
 
     // Vistas del layout
-    private TextView tvTituloBarra;
     private TextView tvSimbolo;
     private TextView tvNombre;
     private TextView tvPrecio;
     private TextView tvVariacion;
     private TextView tvMaximo;
     private TextView tvMinimo;
-    private ImageButton btnVolver;
+    private MaterialToolbar toolbar;
 
     private LineChart grafico;
 
@@ -74,7 +76,7 @@ public class DetalleActivoFragment extends Fragment {
         mostrarDatos();
 
         // 4. Configurar el botón de volver
-        btnVolver.setOnClickListener(v ->
+        toolbar.setNavigationOnClickListener(v ->
                 Navigation.findNavController(v).popBackStack());
     }
 
@@ -93,60 +95,55 @@ public class DetalleActivoFragment extends Fragment {
     }
 
     private void obtenerReferencias(View view) {
-        tvTituloBarra = view.findViewById(R.id.tvTituloBarra);
         tvSimbolo     = view.findViewById(R.id.tvSimbolo);
         tvNombre      = view.findViewById(R.id.tvNombre);
         tvPrecio      = view.findViewById(R.id.tvPrecio);
         tvVariacion   = view.findViewById(R.id.tvVariacion);
         tvMaximo      = view.findViewById(R.id.tvMaximo);
         tvMinimo      = view.findViewById(R.id.tvMinimo);
-        btnVolver     = view.findViewById(R.id.btnVolver);
+        toolbar       = view.findViewById(R.id.toolbar);
         grafico       = view.findViewById(R.id.grafico);
     }
 
     private void mostrarDatos() {
-        // Título y datos básicos
-        tvTituloBarra.setText("Detalle del activo");
-        tvSimbolo.setText(simbolo.toUpperCase());
+        tvSimbolo.setText(simbolo.toUpperCase(Locale.ROOT));
         tvNombre.setText(nombre);
+        tvPrecio.setText(Formato.precio(precioActual));
+        tvMaximo.setText(Formato.precio(maximo24h));
+        tvMinimo.setText(Formato.precio(minimo24h));
 
-        // Precio formateado con separador de miles y 2 decimales
-        tvPrecio.setText(String.format("%,.2f €", precioActual));
-
-        // Máximo y mínimo formateados
-        tvMaximo.setText(String.format("%,.2f €", maximo24h));
-        tvMinimo.setText(String.format("%,.2f €", minimo24h));
-
-        // Variación con flecha y color según suba o baje
-        if (variacion24h >= 0) {
-            tvVariacion.setText(String.format(
-                    "▲ +%.2f%% (+%,.2f €)", variacion24h, cambio24h));
-            tvVariacion.setTextColor(
-                    getResources().getColor(R.color.variacion_positiva, null));
-        } else {
-            tvVariacion.setText(String.format(
-                    "▼ %.2f%% (%,.2f €)", variacion24h, cambio24h));
-            tvVariacion.setTextColor(
-                    getResources().getColor(R.color.variacion_negativa, null));
+        // En activos de precio bajo (divisas) el cambio se redondea a 0,00 €: no se muestra
+        String variacion = Formato.variacion(variacion24h);
+        if (Math.abs(cambio24h) >= 0.005f) {
+            variacion += " (" + Formato.cambio(cambio24h) + ")";
         }
+        tvVariacion.setText(variacion);
+        Formato.colorearVariacion(tvVariacion, variacion24h);
+
         configurarGrafico();
     }
     private void configurarGrafico() {
+        // Colores del tema, para que el gráfico se lea también en modo oscuro
+        int colorLinea = MaterialColors.getColor(
+                grafico, androidx.appcompat.R.attr.colorPrimary);
+        int colorTexto = MaterialColors.getColor(
+                grafico, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        int colorRejilla = MaterialColors.getColor(
+                grafico, com.google.android.material.R.attr.colorOutlineVariant);
+
         // Generar 7 puntos de datos simulando variación de precio
         List<Entry> puntos = generarDatosSimulados(7);
 
         // Crear el conjunto de datos con estilo
         LineDataSet dataSet = new LineDataSet(puntos, "Evolución 7 días");
-        dataSet.setColor(getResources().getColor(R.color.azul_primario, null));
+        dataSet.setColor(colorLinea);
         dataSet.setLineWidth(2.5f);
-        dataSet.setCircleColor(
-                getResources().getColor(R.color.azul_primario, null));
+        dataSet.setCircleColor(colorLinea);
         dataSet.setCircleRadius(4f);
         dataSet.setDrawCircleHole(false);
         dataSet.setValueTextSize(0f);          // ocultar valores sobre los puntos
         dataSet.setDrawFilled(true);           // relleno bajo la línea
-        dataSet.setFillColor(
-                getResources().getColor(R.color.azul_primario, null));
+        dataSet.setFillColor(colorLinea);
         dataSet.setFillAlpha(40);              // transparencia del relleno
         dataSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);  // curva suave
 
@@ -168,6 +165,8 @@ public class DetalleActivoFragment extends Fragment {
         XAxis ejeX = grafico.getXAxis();
         ejeX.setPosition(XAxis.XAxisPosition.BOTTOM);
         ejeX.setDrawGridLines(false);
+        ejeX.setTextColor(colorTexto);
+        ejeX.setAxisLineColor(colorRejilla);
         ejeX.setGranularity(1f);
         ejeX.setValueFormatter(new ValueFormatter() {
             private final String[] dias = {
@@ -189,7 +188,9 @@ public class DetalleActivoFragment extends Fragment {
         // Eje Y izquierdo
         YAxis ejeY = grafico.getAxisLeft();
         ejeY.setDrawGridLines(true);
-        ejeY.setGridColor(getResources().getColor(R.color.gris_borde, null));
+        ejeY.setTextColor(colorTexto);
+        ejeY.setAxisLineColor(colorRejilla);
+        ejeY.setGridColor(colorRejilla);
 
         // Animación al cargar
         grafico.animateX(800);

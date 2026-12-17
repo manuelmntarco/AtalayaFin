@@ -5,8 +5,6 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.view.Window;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -20,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.atalayafin.app.R;
 import com.atalayafin.app.model.Activo;
 import com.atalayafin.app.repository.ActivosRepository;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +29,6 @@ public class AnyadirFavoritoDialog extends DialogFragment {
     private EditText etBuscar;
     private RecyclerView recyclerActivos;
     private TextView tvSinResultados;
-    private Button btnCancelar;
 
     private ActivosDisponiblesAdapter adapter;
     private ActivosRepository repository;
@@ -50,22 +48,13 @@ public class AnyadirFavoritoDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        Dialog dialog = new Dialog(requireContext());
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialogo_anyadir_favorito);
-
-        // Hacer el diálogo más ancho
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setLayout(
-                    (int) (getResources().getDisplayMetrics().widthPixels * 0.9),
-                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-        }
+        View vista = getLayoutInflater().inflate(
+                R.layout.dialogo_anyadir_favorito, null);
 
         // 1. Obtener referencias a las vistas
-        etBuscar         = dialog.findViewById(R.id.etBuscar);
-        recyclerActivos  = dialog.findViewById(R.id.recyclerActivos);
-        tvSinResultados  = dialog.findViewById(R.id.tvSinResultados);
-        btnCancelar      = dialog.findViewById(R.id.btnCancelar);
+        etBuscar         = vista.findViewById(R.id.etBuscar);
+        recyclerActivos  = vista.findViewById(R.id.recyclerActivos);
+        tvSinResultados  = vista.findViewById(R.id.tvSinResultados);
 
         // 2. Inicializar el repositorio
         repository = new ActivosRepository(requireContext());
@@ -76,13 +65,15 @@ public class AnyadirFavoritoDialog extends DialogFragment {
         // 4. Configurar el campo de búsqueda
         configurarBuscador();
 
-        // 5. Configurar el botón cancelar
-        btnCancelar.setOnClickListener(v -> dismiss());
-
-        // 6. Cargar los activos del backend
+        // 5. Cargar los activos del backend
         cargarActivos();
 
-        return dialog;
+        // El título, los botones y el fondo siguen el tema (claro u oscuro)
+        return new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.anyadir_titulo)
+                .setView(vista)
+                .setNegativeButton(R.string.anyadir_cancelar, null)
+                .create();
     }
 
     private void configurarRecyclerView() {
