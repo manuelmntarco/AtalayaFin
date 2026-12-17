@@ -1,9 +1,7 @@
-# AtalayaFin — trabajo pendiente
+# AtalayaFin — plan de trabajo
 
-Objetivo final: que la app funcione en **móviles reales**, con el backend
+Objetivo, ya conseguido: que la app funcione en **móviles reales**, con el backend
 expuesto mediante **Cloudflare Tunnel** (gratuito, con HTTPS).
-
-Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ---
 
@@ -15,7 +13,7 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 - [x] Externalizar las credenciales: viven solo en `.env` (plantilla `.env.example`);
       Compose las pasa a PHP como variables de entorno. Se descartó `config.php`
       para no duplicar la contraseña.
-- [x] Importar el esquema y verificar con `backend/public/test-connection.php`.
+- [x] Importar el esquema y verificar la conexión con `test-connection.php`.
 
 ## Fase 2 — Sacar la URL del código
 
@@ -54,39 +52,25 @@ Las fases 1 a 4 son secuenciales. La 5 y la 6 pueden intercalarse.
 
 ## Fase 5 — Seguridad
 
-- [x] Sustituir la `GNEWS_KEY` expuesta (commit `e582600`, en el historial de Git)
-      por una nueva de una cuenta propia.
-- [x] Pedir al compañero dueño de la cuenta de GNews antigua que anule esa clave.
-- [x] Comprobar si el repositorio `AtalayaFin` es público o privado: **privado**.
-- [ ] Mover las llamadas a GNews y CoinGecko **al backend PHP**.
+- [x] Sacar la clave de GNews del código y sustituirla por una nueva.
+- [ ] *(Aplazada)* Mover las llamadas a GNews y CoinGecko **al backend PHP**.
       Un APK se descompila en minutos: las claves que viajan dentro quedan
       expuestas. Además permitiría cachear respuestas y no agotar los límites
       de los planes gratuitos.
 - [x] Alargar `MYSQL_PASSWORD` a 48 caracteres (con `ALTER USER`, conservando datos).
-- [ ] Restringir `test-connection.php`: con el túnel abierto es público y revela
-      la versión de MySQL y el número de usuarios.
+- [x] Sacar `test-connection.php` de la web: ahora es un script de terminal en
+      `backend/scripts/`.
 
 ## Fase 6 — Documentación
 
-- [ ] `README.md`: nombre nuevo, cómo levantar el backend, cómo compilar.
-      El título ya está cambiado. Añadir capturas y el origen del proyecto
-      (proyecto de grupo de DAM, evolucionado después en solitario).
-- [ ] `backend/API.md`: quitar referencias a XAMPP y a `DataMarkets`,
-      actualizar las rutas de ejemplo.
-- [ ] Publicar el repositorio como portfolio. Requisitos previos:
-      - [x] Clave antigua de GNews gestionada (era el único secreto del historial).
-      - [x] Permiso de los demás autores del proyecto DAM.
-      - [x] Fase 3 hecha.
-      - [ ] README completo.
-      Sin fichero `LICENSE`: una licencia abierta requeriría el acuerdo de todos.
+- [x] `README.md` con capturas, puesta en marcha y origen del proyecto.
+- [x] `backend/API.md` actualizado al entorno de Docker.
+- [ ] Publicar el repositorio. Sin fichero `LICENSE`: una licencia abierta
+      requeriría el acuerdo de todos los autores.
 
----
+## Fase 7 — Rediseño y datos reales
 
-## Notas de la sesión anterior
-
-- El refactor de `com.datamarkets.app` → `com.atalayafin.app` está completo
-  (paquete, namespace, applicationId, temas de Material3, preferencias,
-  nombre visible y `rootProject.name`).
-- El repositorio en GitHub ya se llama `AtalayaFin`, igual que la carpeta local.
-- El proyecto original `DataMarkets` **no se toca**: es un repositorio aparte
-  en el que han colaborado otras personas.
+- [x] Material 3 en todas las pantallas, con modo oscuro.
+- [x] Cotizaciones e historial reales de criptomonedas y divisas.
+- [x] Volver al login cuando la sesión caduca.
+- [ ] *(Idea)* Fuente de precios real para acciones y ETF.

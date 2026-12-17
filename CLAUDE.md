@@ -43,7 +43,6 @@ Renombrada desde "DataMarkets" en septiembre de 2026.
 
 ## Estado actual
 
-Compila correctamente con `./gradlew assembleDebug`.
-Funciona solo en emulador: `ApiClient.java` apunta a `http://10.0.2.2/...`.
+Funciona en emulador y en móvil real. La puesta en marcha está en `README.md`.
 
 Las tareas pendientes están en `TAREAS.md`.
