@@ -7,6 +7,7 @@
     <string name="login_email_hint">Correo electrónico</string>
     <string name="login_password_hint">Contraseña</string>
     <string name="login_boton_entrar">Entrar</string>
+    <string name="login_sesion_caducada">Tu sesión ha caducado. Vuelve a entrar</string>
     <string name="login_ir_registro">¿No tienes cuenta? Regístrate</string>
 
     <!-- Pantalla de registro -->
@@ -35,6 +36,7 @@
     <string name="seguimiento_cerrar_sesion">Cerrar sesión</string>
     <string name="seguimiento_anyadir">Añadir activo</string>
     <string name="seguimiento_eliminar">Dejar de seguir %1$s</string>
+    <string name="seguimiento_ejemplo">%1$s · precio de ejemplo</string>
     <string name="seguimiento_vacio_titulo">Todavía no sigues ningún activo</string>
     <string name="seguimiento_vacio_ayuda">Pulsa + para añadir tu primer favorito</string>
 
@@ -48,6 +50,10 @@
     <string name="detalle_volver">Volver</string>
     <string name="detalle_maximo">Máximo 24h</string>
     <string name="detalle_minimo">Mínimo 24h</string>
-    <string name="detalle_grafico_titulo">Evolución 7 días</string>
-    <string name="detalle_grafico_aviso">Datos simulados con fines de demostración</string>
+    <string name="detalle_grafico_titulo">Evolución de la última semana</string>
+    <string name="detalle_ahora">Ahora</string>
+    <string name="detalle_sin_grafico">Evolución no disponible para este activo</string>
+    <string name="detalle_fuente_coingecko">Fuente: CoinGecko</string>
+    <string name="detalle_fuente_bce">Cambio oficial diario del Banco Central Europeo</string>
+    <string name="detalle_fuente_ejemplo">Precio de ejemplo, no es una cotización real</string>
 </resources>

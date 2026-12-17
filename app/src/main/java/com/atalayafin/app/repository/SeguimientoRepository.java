@@ -26,6 +26,7 @@ public class SeguimientoRepository {
     private static final String TAG = "SeguimientoRepo";
     private SeguimientoApi api;
     private Context context;
+    private final CotizacionesRepository cotizaciones = new CotizacionesRepository();
 
     // Constructor: recibe el contexto para poder leer SharedPreferences
     public SeguimientoRepository(Context context) {
@@ -61,8 +62,9 @@ public class SeguimientoRepository {
                                    Response<JsonObject> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     List<Activo> lista = parsearFavoritos(response.body());
-                    listener.onExito(lista);
-                } else {
+                    // El backend solo tiene precios de ejemplo: se actualizan antes de mostrarlos
+                    cotizaciones.actualizarPrecios(lista, () -> listener.onExito(lista));
+                } else if (response.code() != 401) { // el 401 lo gestiona MainActivity
                     Log.e(TAG, "Error obteniendo favoritos: " + response.code());
                     listener.onError("Error al obtener favoritos");
                 }
@@ -91,7 +93,7 @@ public class SeguimientoRepository {
                             listener.onExito("Favorito añadido");
                         } else if (response.code() == 409) {
                             listener.onError("Este activo ya está en favoritos");
-                        } else {
+                        } else if (response.code() != 401) {
                             listener.onError("Error al añadir favorito");
                         }
                     }
@@ -115,7 +117,7 @@ public class SeguimientoRepository {
                             listener.onExito("Favorito eliminado");
                         } else if (response.code() == 404) {
                             listener.onError("Este activo no estaba en favoritos");
-                        } else {
+                        } else if (response.code() != 401) {
                             listener.onError("Error al eliminar favorito");
                         }
                     }
@@ -141,6 +143,13 @@ public class SeguimientoRepository {
             activo.setId(getStringSeguro(obj, "id_externo"));
             activo.setSimbolo(getStringSeguro(obj, "simbolo"));
             activo.setNombre(getStringSeguro(obj, "nombre"));
+            activo.setTipo(getStringSeguro(obj, "tipo"));
+            activo.setDeEjemplo(true);
+
+            // Una divisa se expresa en su segunda moneda: EURUSD son dolares por euro
+            if ("divisa".equals(activo.getTipo()) && activo.getSimbolo().length() == 6) {
+                activo.setMoneda(activo.getSimbolo().substring(3));
+            }
 
             // Precio actual (puede venir como número o como null)
             if (obj.has("precio_actual") && !obj.get("precio_actual").isJsonNull()) {

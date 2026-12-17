@@ -103,9 +103,12 @@ public class SeguimientoAdapter extends
                          OnEliminarClickListener eliminarListener,
                          OnItemClickListener itemClickListener) {
 
-            tvSimbolo.setText(activo.getSimbolo().toUpperCase(Locale.ROOT));
+            String simbolo = activo.getSimbolo().toUpperCase(Locale.ROOT);
+            tvSimbolo.setText(activo.isDeEjemplo()
+                    ? itemView.getContext().getString(R.string.seguimiento_ejemplo, simbolo)
+                    : simbolo);
             tvNombre.setText(activo.getNombre());
-            tvPrecio.setText(Formato.precio(activo.getPrecioActual()));
+            tvPrecio.setText(Formato.precio(activo.getPrecioActual(), activo.getMoneda()));
             tvVariacion.setText(Formato.variacion(activo.getVariacion24h()));
             Formato.colorearVariacion(tvVariacion, activo.getVariacion24h());
 

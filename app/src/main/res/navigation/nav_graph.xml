@@ -45,6 +45,9 @@
         <argument android:name="cambio24h" app:argType="float" />
         <argument android:name="maximo24h" app:argType="float" />
         <argument android:name="minimo24h" app:argType="float" />
+        <argument android:name="tipo" app:argType="string" />
+        <argument android:name="moneda" app:argType="string" />
+        <argument android:name="deEjemplo" app:argType="boolean" />
 
     </fragment>
 

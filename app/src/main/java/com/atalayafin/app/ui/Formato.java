@@ -15,14 +15,33 @@ public final class Formato {
 
     private Formato() {}
 
-    // 73765 → "73.765,00 €"
-    public static String precio(double valor) {
-        return String.format(ES, "%,.2f €", valor);
+    // 73765, EUR → "73.765,00 €"
+    public static String precio(double valor, String moneda) {
+        return String.format(ES, "%,." + decimales(moneda) + "f %s", valor, signo(moneda));
     }
 
-    // 750.4 → "+750,40 €"
-    public static String cambio(double valor) {
-        return String.format(ES, "%+,.2f €", valor);
+    // 750.4, EUR → "+750,40 €"
+    public static String cambio(double valor, String moneda) {
+        return String.format(ES, "%+,." + decimales(moneda) + "f %s", valor, signo(moneda));
+    }
+
+    // Etiqueta del eje vertical: cuanto mas estrecho es el rango, mas decimales
+    public static String eje(double valor, double rango) {
+        int decimales = rango < 0.05 ? 4 : rango < 1 ? 3 : rango < 20 ? 2 : 0;
+        return String.format(ES, "%,." + decimales + "f", valor);
+    }
+
+    // Lo que no esta en euros son cambios de divisas, que se expresan con 4 decimales
+    private static int decimales(String moneda) {
+        return "EUR".equals(moneda) ? 2 : 4;
+    }
+
+    private static String signo(String moneda) {
+        switch (moneda) {
+            case "EUR": return "€";
+            case "USD": return "$";
+            default:    return moneda;
+        }
     }
 
     // 0.58 → "▲ +0,58 %"

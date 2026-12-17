@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.atalayafin.app.R;
 import com.atalayafin.app.model.Activo;
+import com.atalayafin.app.ui.seguimiento.DetalleActivoFragment;
 import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
@@ -60,15 +61,7 @@ public class MercadosFragment extends Fragment {
     }
 
     private void abrirDetalle(Activo activo) {
-        Bundle args = new Bundle();
-        args.putString("idExterno",   activo.getId());
-        args.putString("simbolo",     activo.getSimbolo());
-        args.putString("nombre",      activo.getNombre());
-        args.putFloat("precioActual", (float) activo.getPrecioActual());
-        args.putFloat("variacion24h", (float) activo.getVariacion24h());
-        args.putFloat("cambio24h",    (float) activo.getCambio24h());
-        args.putFloat("maximo24h",    (float) activo.getMaximo24h());
-        args.putFloat("minimo24h",    (float) activo.getMinimo24h());
+        Bundle args = DetalleActivoFragment.crearArgumentos(activo);
 
         Navigation.findNavController(requireView())
                 .navigate(R.id.action_mercados_to_detalle, args);

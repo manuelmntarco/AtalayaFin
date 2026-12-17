@@ -46,7 +46,7 @@ public class MercadosAdapter extends RecyclerView.Adapter<MercadosAdapter.Activo
 
         holder.txtNombre.setText(activo.getNombre());
         holder.txtSimbolo.setText(activo.getSimbolo().toUpperCase(Locale.ROOT));
-        holder.txtPrecio.setText(Formato.precio(activo.getPrecioActual()));
+        holder.txtPrecio.setText(Formato.precio(activo.getPrecioActual(), activo.getMoneda()));
         holder.txtVariacion.setText(Formato.variacion(activo.getVariacion24h()));
         Formato.colorearVariacion(holder.txtVariacion, activo.getVariacion24h());
 

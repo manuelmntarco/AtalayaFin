@@ -77,11 +77,22 @@
                         android:layout_marginTop="8dp"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         tools:text="▲ +1,25 % (+750,40 €)" />
+
+                    <TextView
+                        android:id="@+id/tvFuente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="@string/detalle_fuente_coingecko" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Máximo y mínimo de 24h -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaExtremos"
                 style="@style/Widget.AtalayaFin.Tarjeta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -169,18 +180,22 @@
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="?attr/colorOnSurface" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/detalle_grafico_aviso"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
-
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/grafico"
                         android:layout_width="match_parent"
                         android:layout_height="260dp"
                         android:layout_marginTop="8dp" />
+
+                    <!-- Sustituye al gráfico cuando no hay historial -->
+                    <TextView
+                        android:id="@+id/tvSinGrafico"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/detalle_sin_grafico"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

@@ -54,7 +54,7 @@ public class ActivosRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     List<Activo> lista = parsearActivos(response.body());
                     listener.onExito(lista);
-                } else {
+                } else if (response.code() != 401) { // el 401 lo gestiona MainActivity
                     Log.e(TAG, "Error obteniendo activos: " + response.code());
                     listener.onError("Error al obtener el catálogo de activos");
                 }

@@ -41,6 +41,13 @@ public class Activo {
     @SerializedName("last_updated")
     private String ultimaActualizacion;
 
+    // Estos campos no vienen en el JSON de CoinGecko, que solo da criptomonedas en euros
+    private String tipo = "cripto";
+    private String moneda = "EUR";
+
+    // true si el precio es de muestra (datos de la BBDD) y no una cotizacion real
+    private boolean deEjemplo = false;
+
     // Constructor vacío necesario para Gson
     public Activo() {}
 
@@ -56,6 +63,9 @@ public class Activo {
     public double getMaximo24h()           { return maximo24h; }
     public double getMinimo24h()           { return minimo24h; }
     public String getUltimaActualizacion() { return ultimaActualizacion; }
+    public String getTipo()                { return tipo; }
+    public String getMoneda()              { return moneda; }
+    public boolean isDeEjemplo()           { return deEjemplo; }
 
     public void setId(String id)           { this.id = id; }
     // Setters para MockData
@@ -66,4 +76,7 @@ public class Activo {
     public void setCambio24h(double cambio24h)       { this.cambio24h = cambio24h; }
     public void setMaximo24h(double maximo24h)       { this.maximo24h = maximo24h; }
     public void setMinimo24h(double minimo24h)       { this.minimo24h = minimo24h; }
+    public void setTipo(String tipo)                 { this.tipo = tipo; }
+    public void setMoneda(String moneda)             { this.moneda = moneda; }
+    public void setDeEjemplo(boolean deEjemplo)      { this.deEjemplo = deEjemplo; }
 }
