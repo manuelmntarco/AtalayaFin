@@ -1,6 +1,16 @@
-# API REST — DataMarkets (backend PHP)
+# API REST — AtalayaFin (backend PHP)
 
-Base de ejemplo en XAMPP: coloca la carpeta `backend` bajo `htdocs` y ajusta la ruta. Los ejemplos usan `http://localhost/DataMarkets/backend/public/…` (adapta el segmento a tu instalación).
+Con el entorno de Docker en marcha (ver el [README](../README.md)), la base es
+`http://127.0.0.1:8080`. Desde el emulador de Android, `http://10.0.2.2:8080`.
+
+```bash
+curl -X POST http://127.0.0.1:8080/api/auth/login.php \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"demo@atalayafin.app","password":"Test1234!"}'
+```
+
+Los tokens caducan a los 30 días. Con un token ausente, inválido o caducado, los endpoints
+protegidos responden 401.
 
 ## Autenticación
 
@@ -26,6 +36,15 @@ Todas las respuestas exitosas de usuario devuelven el mismo shape JSON que consu
 
 Contraseñas: se almacenan con **bcrypt** (`password_hash` / `password_verify` en PHP), coherente con el script MySQL del proyecto.
 
+## Catálogo de activos
+
+### GET `/api/activos.php`
+
+- **Header requerido:** `Authorization: Bearer <token>`.
+- **Descripción:** lista los activos que se pueden añadir a favoritos.
+- **200:** `{ "items": [ { "id_activo", "id_externo", "simbolo", "nombre", "tipo", "imagen_url" } ] }`.
+- **401 / 405 / 500:** `{ "error": "mensaje" }`.
+
 ## Seguimiento (favoritos)
 
 Todos los endpoints de seguimiento requieren cabecera `Authorization: Bearer <token>`.
@@ -34,6 +53,7 @@ Todos los endpoints de seguimiento requieren cabecera `Authorization: Bearer <to
 
 - **Descripción:** lista los favoritos del usuario autenticado usando la vista `v_seguimiento_usuario`.
 - **200:** `{ "items": [ ... ] }`.
+- **Nota:** los precios son de ejemplo. La app los sustituye por cotizaciones reales cuando hay una fuente disponible.
 - **401 / 405 / 500:** `{ "error": "mensaje" }`.
 
 ### POST `/api/seguimiento.php`
@@ -50,6 +70,8 @@ Todos los endpoints de seguimiento requieren cabecera `Authorization: Bearer <to
 - **400 / 401 / 404 / 405 / 500:** `{ "error": "mensaje" }`.
 
 ## Configuración de usuario
+
+La app todavía no usa estos endpoints.
 
 Todos los endpoints de configuración requieren cabecera `Authorization: Bearer <token>`.
 
@@ -107,4 +129,4 @@ Todos los endpoints de configuración requieren cabecera `Authorization: Bearer 
 
 ### Base de datos
 
-Tras actualizar el repositorio, vuelve a importar `database/datamarkets_database_v2.sql` o ejecuta en MySQL la creación de la tabla `sesiones_usuario` si tu base ya existía sin ella.
+El esquema `database/atalayafin_database_v2.sql` se importa solo en el primer arranque de Docker.
