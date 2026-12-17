@@ -40,3 +40,6 @@ gradle.properties
 
 # Credenciales del entorno Docker (plantilla versionada: .env.example)
 .env
+
+# Notas personales de trabajo
+CLAUDE.md
